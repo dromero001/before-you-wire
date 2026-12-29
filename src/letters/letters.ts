@@ -1,6 +1,5 @@
 import type { Destination } from '../calendars/holidays.ts';
 import type { Day } from '../domain/day.ts';
-import type { AccountCurrency } from '../domain/advice.ts';
 import type { Currency, Money } from '../domain/money.ts';
 
 export type LetterLanguage = 'es' | 'en' | 'tr';
@@ -11,7 +10,8 @@ export const LANGUAGES_FOR = { bank: ['es', 'en'], payee: ['en', 'es', 'tr'] } a
 export interface LetterFacts {
   readonly sent: Money;
   readonly arrives: Money;
-  readonly accountCurrency: AccountCurrency;
+  /** A code, or `unknown`. */
+  readonly accountCurrency: string;
   readonly sentOn: Day;
   readonly uetr: string | null;
 }

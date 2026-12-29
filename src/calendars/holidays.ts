@@ -48,7 +48,7 @@ export const CALENDARS: Readonly<Record<CalendarId, Calendar>> = {
     '2027-01-01': 'newYear', '2027-03-26': 'goodFriday', '2027-03-29': 'easterMonday', '2027-05-03': 'earlyMay', '2027-05-31': 'springBank',
     '2027-08-30': 'summerBank', '2027-12-27': 'christmas', '2027-12-28': 'boxingDay',
   }),
-  // SIX: days without clearing in SIC, the system that settles Swiss francs.
+  // 2027: SIX, days without clearing in SIC, the system that settles Swiss francs. 2026: a calendar that cites it, https://feiertagskalender.ch/banktage.php
   // https://www.six-group.com/dam/download/banking-services/interbank-clearing/en/payment_services/sic/banking-holidays.pdf
   CH: calendar('CH', {
     '2026-01-01': 'newYear', '2026-01-02': 'berchtold', '2026-04-03': 'goodFriday', '2026-04-06': 'easterMonday', '2026-05-01': 'labour',

@@ -1,17 +1,18 @@
 import { expect, it } from 'vitest';
-import { calendarsFor } from '../calendars/holidays.ts';
 import { checkPlan, checkSent, type Finding, type Plan, type Sent } from './advice.ts';
+import type { Calendar } from './workingDays.ts';
 
+const CALENDARS: readonly Calendar[] = [{ id: 'euro', from: 2026, to: 2027, holidays: new Map([['2026-12-25', 'christmas'], ['2027-01-01', 'newYear']]) }];
 const TURKISH = 'TR330006100519786457841326';
 
 /** The plan of the person in Istanbul, as it should have been. */
 const PLAN: Plan = {
   country: 'TR', account: TURKISH, accountCurrency: 'EUR', arrives: 'EUR', charges: 'OUR',
-  sendOn: '2026-12-14', workingDays: 3, deadline: '2026-12-28', calendars: calendarsFor('TR', 'EUR'),
+  sendOn: '2026-12-14', workingDays: 3, deadline: '2026-12-28', calendars: CALENDARS,
 };
 const SENT: Sent = {
   sent: { currency: 'EUR', cents: 850_000 }, arrives: { currency: 'EUR', cents: 850_000 }, accountCurrency: 'EUR', statedCurrency: null, message: null,
-  country: 'TR', sentOn: '2026-12-22', today: '2026-12-24', workingDays: 3, calendars: calendarsFor('TR', 'EUR'),
+  country: 'TR', sentOn: '2026-12-22', today: '2026-12-24', workingDays: 3, calendars: CALENDARS,
 };
 
 const kinds = (findings: readonly Finding[]) => findings.map(({ kind, level }) => `${level} ${kind}`);
@@ -56,12 +57,28 @@ it('finds the mistake in the four figures of a receipt', () => {
   expect(kinds(findings)).toEqual(['stop currency-mismatch', 'watch converted', 'fine waiting']);
 });
 
-const delay = (today: string) => kinds(checkSent({ ...SENT, today })).filter((kind) => /waiting|due/.test(kind));
+const delay = (today: string) => kinds(checkSent({ ...SENT, today })).filter((kind) => /waiting|due|calendar|after/.test(kind));
 
 it('counts working days before worrying', () => {
   expect(delay('2026-12-27')).toEqual(['fine waiting']);
   expect(delay('2026-12-28')).toEqual(['watch due']);
   expect(delay('2026-12-29')).toEqual(['stop overdue']);
+});
+
+it('is late the day after, even if it is a weekend and no working day has gone by', () => {
+  const findings = checkSent({ ...SENT, sentOn: '2026-11-30', workingDays: 4, today: '2026-12-05' });
+  expect(findings[0]).toEqual({ kind: 'overdue', level: 'stop', arrival: '2026-12-04' });
+});
+
+it('knows that it is late although it has no calendar for today', () => {
+  expect(checkSent({ ...SENT, sentOn: '2027-12-01', today: '2028-01-03' })[0]).toMatchObject({ kind: 'overdue', arrival: '2027-12-06' });
+  expect(kinds(checkSent({ ...SENT, sentOn: '2027-12-30', today: '2028-01-03' }))).toContain('watch no-calendar');
+});
+
+it('does not calm anybody whose dates cannot be right', () => {
+  const findings = kinds(checkSent({ ...SENT, sentOn: '2027-12-22', today: '2027-01-10' }));
+  expect(findings).toContain('stop sent-after-today');
+  expect(findings.join()).not.toContain('waiting');
 });
 
 it('believes the message about the account when the person does not know, and says so when they disagree', () => {

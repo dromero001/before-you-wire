@@ -10,7 +10,7 @@ it('reads an amount as people write it in Spain, in Britain and on paper', () =>
 });
 
 it('refuses what could be read in two ways, or in none', () => {
-  for (const text of ['', '0', '0,00', '-5', '1,2,3', '1.23.456', '1.234.50', '1,234,5', '12.34,567', '1e3', 'mil', '12 €', '9'.repeat(16)]) expect(parseCents(text), text).toBeNull();
+  for (const text of ['', '0', '0,00', '-5', '1,2,3', '1.23.456', '1.234.50', '1,234,5', '12.34,567', '1e3', 'mil', '12 €', '0.500', '0,125', '012.345', '9'.repeat(16)]) expect(parseCents(text), text).toBeNull();
 });
 
 it('knows only the currencies it has a calendar for', () => {

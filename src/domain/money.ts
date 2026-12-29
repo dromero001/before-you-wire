@@ -14,11 +14,11 @@ export function isCurrency(text: string): text is Currency {
 
 /**
  * The cents in what a person typed, or null. `1.234,56`, `1,234.56`, `1 234,5` and `1234` are all clear, and so is `1.234`: no amount of
- * these currencies has three decimals, so the point separates thousands.
+ * these currencies has three decimals, so the point separates thousands. `0.500` is not: no thousands start with a zero.
  */
 export function parseCents(text: string): number | null {
   const clean = text.trim().replace(/[\s  ']/g, '');
-  const parts = /^(\d+|\d{1,3}(?:\.\d{3})+|\d{1,3}(?:,\d{3})+)(?:([.,])(\d{1,2}))?$/.exec(clean);
+  const parts = /^(\d+|[1-9]\d{0,2}(?:\.\d{3})+|[1-9]\d{0,2}(?:,\d{3})+)(?:([.,])(\d{1,2}))?$/.exec(clean);
   const [, whole = '', point, decimals = ''] = parts ?? [];
   if (!parts || (point !== undefined && whole.includes(point))) return null;
   const cents = Number(whole.replace(/[.,]/g, '')) * 100 + Number(decimals.padEnd(2, '0'));

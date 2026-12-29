@@ -1,6 +1,7 @@
 import { type ReactNode, useId } from 'react';
 import { DESTINATIONS, type Destination } from './calendars/holidays.ts';
 import type { AccountCurrency } from './domain/advice.ts';
+import { isDay } from './domain/day.ts';
 import { CURRENCIES, type Currency } from './domain/money.ts';
 import { useSpeech } from './language.ts';
 import { countryName } from './texts.ts';
@@ -61,11 +62,12 @@ export function LongTextField({ value, onChange, ...common }: TextProps) {
   );
 }
 
+/** Chrome lets a year have six digits, so what comes out of here may not be a day: whoever uses it has to check. */
 export function DayField({ value, onChange, optional = false, ...common }: TextProps & { readonly optional?: boolean }) {
   const { t } = useSpeech();
   return (
-    <Frame {...common} wrong={value === '' && !optional ? t.wrongDay : undefined}>
-      {(attributes) => <input {...attributes} type="date" value={value} onChange={(event) => onChange(event.target.value)} />}
+    <Frame {...common} wrong={isDay(value) || (optional && value === '') ? undefined : t.wrongDay}>
+      {(attributes) => <input {...attributes} type="date" max="2099-12-31" value={value} onChange={(event) => onChange(event.target.value)} />}
     </Frame>
   );
 }

@@ -1,5 +1,6 @@
 import { calendarsFor } from './calendars/holidays.ts';
 import { checkPlan } from './domain/advice.ts';
+import { isDay } from './domain/day.ts';
 import type { BeforeForm } from './examples.ts';
 import { AccountCurrencyField, CountryField, CurrencyField, DayField, SelectField, TextField, WorkingDaysField } from './fields.tsx';
 import { useSpeech } from './language.ts';
@@ -43,9 +44,9 @@ export function Before({ form, onChange }: Props) {
         </div>
       </section>
 
-      {sendOn !== '' && (
+      {isDay(sendOn) && (
         <>
-          <Findings origin="form" findings={checkPlan({ ...form, sendOn, deadline: form.deadline || null, calendars })} />
+          <Findings origin="form" findings={checkPlan({ ...form, sendOn, deadline: isDay(form.deadline) ? form.deadline : null, calendars })} />
           <WaitDays sent={sendOn} workingDays={workingDays} calendars={calendars} />
         </>
       )}

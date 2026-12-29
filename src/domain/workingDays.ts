@@ -83,13 +83,3 @@ export function lastDayToSend(deadline: Day, workingDays: number, calendars: rea
     left--;
   }
 }
-
-/** How many working days have gone by since it was sent, up to `today`, which counts. */
-export function workingDaysSince(sent: Day, today: Day, calendars: readonly Calendar[]): number | NoCalendar {
-  let count = -1; // the first open day is the start, not a day of waiting
-  for (let day = sent; day <= today; day = plusDays(day, 1)) {
-    if (!known(day, calendars)) return { missingYear: yearOf(day) };
-    if (isOpen(day, calendars)) count++;
-  }
-  return Math.max(0, count);
-}

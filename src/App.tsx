@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { After } from './After.tsx';
+import { After, withMessage } from './After.tsx';
 import { Before } from './Before.tsx';
 import { CALENDARS } from './calendars/holidays.ts';
 import { blankCase, type Case, EXAMPLES, type ExampleName, localToday } from './examples.ts';
@@ -55,7 +55,7 @@ function Page({ onLanguage }: { readonly onLanguage: (language: Language) => voi
         </p>
         <section aria-labelledby="examples" className="card">
           <h2 id="examples">{t.examples}</h2>
-          {example && <p className="help">{t.exampleInUse}</p>}
+          {data.invented && <p className="help">{t.exampleInUse}</p>}
           <div className="buttons">
             {NAMES.map((name) => (
               <button key={name} type="button" className="quiet" aria-pressed={name === example} onClick={() => setData(EXAMPLES[name])}>
@@ -79,7 +79,14 @@ function Page({ onLanguage }: { readonly onLanguage: (language: Language) => voi
         {view === 'before' ? (
           <Before form={data.before} onChange={(before) => setData({ ...data, before })} />
         ) : (
-          <After form={data.after} onChange={(after) => setData({ ...data, after })} />
+          <After
+            form={data.after}
+            onChange={(after) => setData({ ...data, after })}
+            onOwnMessage={(message) => {
+              const own = data.invented ? blankCase(localToday()) : data;
+              setData({ ...own, after: withMessage({ ...own.after, how: 'paste' }, message) });
+            }}
+          />
         )}
       </main>
 

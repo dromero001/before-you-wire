@@ -24,6 +24,8 @@
 - **A message is read whole or refused,** naming the field. A tracking number with one letter wrong is refused too: the bank would look for
   another payment.
 - **XML with a `DOCTYPE` is not opened.** No bank sends one, and it is the door for entities that grow without end.
+- **The page does not take the value date for the day it was sent.** It can be days later, and the delay would look shorter: it asks the person.
+- **Late means after the day it was due,** not a number of working days gone by, which stands still on a weekend.
 - **Each warning says where its currency was read,** so that anybody can look at the receipt again.
 - **The content security policy forbids every connection.** “Nothing leaves the page” is something the browser enforces, not a promise.
 - **oxlint instead of typescript-eslint,** which does not accept TypeScript 7 yet.

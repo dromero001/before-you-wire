@@ -44,6 +44,7 @@ const en = {
   chargesNames: { OUR: 'I pay them all (OUR)', SHA: 'Shared (SHA)', BEN: 'The payee pays them all (BEN)' } satisfies Record<Charges, string>,
   sendOn: 'Day you send it',
   sentOn: 'Day you sent it',
+  sentOnHelp: 'The day you ordered it. The value date of a message can be later.',
   today: 'Today',
   workingDays: 'Working days your bank says it takes',
   workingDaysHelp: '“24 to 72 hours” means 3 working days.',
@@ -87,7 +88,7 @@ const en = {
   copied: 'Copied',
   notCopied: 'It could not be copied. Select the text and copy it by hand.',
   limits: 'Times are a guide: a bank can hold a payment to check it. This is not legal or financial advice.',
-  years: (from: number, to: number) => `Holidays from ${from} to ${to}, from the central banks and official calendars. Half days count as closed.`,
+  years: (from: number, to: number) => `Holidays from ${from} to ${to}, from official calendars, except Turkey 2027 (a Turkish bank) and Switzerland 2026 (a calendar that cites the official one). Half days count as closed.`,
   calendars: { euro: 'Euro system', TR: 'Turkey', GB: 'United Kingdom', CH: 'Switzerland', US: 'United States' } satisfies Record<CalendarId, string>,
   holidays: {
     newYear: 'New Year', berchtold: 'Berchtold’s Day', goodFriday: 'Good Friday', easterMonday: 'Easter Monday', labour: 'Labour Day', ascension: 'Ascension Day',
@@ -128,6 +129,7 @@ const es: Texts = {
   chargesNames: { OUR: 'Los pago todos yo (OUR)', SHA: 'Compartidos (SHA)', BEN: 'Los paga todos quien cobra (BEN)' },
   sendOn: 'Día en que la envías',
   sentOn: 'Día en que la enviaste',
+  sentOnHelp: 'El día en que la ordenaste. La fecha valor de un mensaje puede ser posterior.',
   today: 'Hoy',
   workingDays: 'Días hábiles que dice tu banco',
   workingDaysHelp: '«De 24 a 72 horas» son 3 días hábiles.',
@@ -171,7 +173,7 @@ const es: Texts = {
   copied: 'Copiado',
   notCopied: 'No se ha podido copiar. Selecciona el texto y cópialo a mano.',
   limits: 'Los plazos son orientativos: un banco puede retener un pago para revisarlo. Esto no es asesoramiento legal ni financiero.',
-  years: (from, to) => `Festivos de ${from} a ${to}, de los bancos centrales y los calendarios oficiales. Los medios días cuentan como cerrados.`,
+  years: (from, to) => `Festivos de ${from} a ${to}, de calendarios oficiales, salvo Turquía 2027 (un banco turco) y Suiza 2026 (un calendario que cita al oficial). Los medios días cuentan como cerrados.`,
   calendars: { euro: 'Sistema del euro', TR: 'Turquía', GB: 'Reino Unido', CH: 'Suiza', US: 'Estados Unidos' },
   holidays: {
     newYear: 'Año Nuevo', berchtold: 'San Bertoldo', goodFriday: 'Viernes Santo', easterMonday: 'Lunes de Pascua', labour: 'Día del Trabajo', ascension: 'Ascensión',
@@ -238,9 +240,11 @@ function inEnglish(finding: Finding, { money, day, country }: Writing, origin: s
     case 'waiting':
       return { title: `It is still in time: ${plural(finding.passed, 'working day has', 'working days have')} gone by, out of ${finding.of}`, detail: 'Weekends and holidays do not count.' };
     case 'due':
-      return { title: 'It should arrive today', detail: `${plural(finding.passed, 'working day has', 'working days have')} gone by. If it is not there at the end of the day, write to your bank.` };
+      return { title: 'It should arrive today', detail: `Today is working day ${finding.of}. If it is not there at the end of the day, write to your bank.` };
     case 'overdue':
-      return { title: `It is late: ${plural(finding.passed, 'working day has', 'working days have')} gone by, and it takes ${finding.of}`, detail: 'Write to your bank today, and to the payee. You have both messages below.' };
+      return { title: `It is late: it should have arrived on ${day(finding.arrival)}`, detail: 'Write to your bank and to the payee. You have both messages below.' };
+    case 'sent-after-today':
+      return { title: 'The day you sent it is after today', detail: 'Check both dates: until they are right we cannot say whether it is late.' };
     case 'no-tracking':
       return { title: 'The message has no tracking number', detail: 'Ask your bank for the UETR: with it, any bank on the way can find the payment.' };
     case 'tracking':
@@ -290,9 +294,11 @@ function inSpanish(finding: Finding, { money, day, country }: Writing, origin: s
     case 'waiting':
       return { title: `Todavía está en plazo: ${plural(finding.passed, 'día hábil', 'días hábiles')} de ${finding.of}`, detail: 'Los fines de semana y los festivos no cuentan.' };
     case 'due':
-      return { title: 'Debería llegar hoy', detail: `Han pasado ${plural(finding.passed, 'día hábil', 'días hábiles')}. Si al acabar el día no está, escribe a tu banco.` };
+      return { title: 'Debería llegar hoy', detail: `Hoy es el día hábil ${finding.of}. Si al acabar el día no está, escribe a tu banco.` };
     case 'overdue':
-      return { title: `Va con retraso: ${plural(finding.passed, 'día hábil', 'días hábiles')}, y tarda ${finding.of}`, detail: 'Escribe hoy a tu banco y a quien cobra. Tienes los dos mensajes más abajo.' };
+      return { title: `Va con retraso: debía haber llegado el ${day(finding.arrival)}`, detail: 'Escribe a tu banco y a quien cobra. Tienes los dos mensajes más abajo.' };
+    case 'sent-after-today':
+      return { title: 'El día en que la enviaste es posterior a hoy', detail: 'Revisa las dos fechas: hasta que estén bien no podemos decir si va con retraso.' };
     case 'no-tracking':
       return { title: 'El mensaje no trae número de seguimiento', detail: 'Pide el UETR a tu banco: con él, cualquier banco del camino puede encontrar el pago.' };
     case 'tracking':

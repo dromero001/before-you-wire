@@ -24,6 +24,8 @@
 - **Un año sin calendario no da respuesta.** Suponer que no tiene festivos daría una fecha con buena pinta y equivocada.
 - **Un mensaje se lee entero o se rechaza,** diciendo el campo. También un número de seguimiento con una letra mal: el banco buscaría otro pago.
 - **Un XML con `DOCTYPE` no se abre.** Ningún banco lo envía, y es la puerta de las entidades que crecen sin fin.
+- **La página no toma la fecha valor por el día en que se envió.** Puede ser días después, y el retraso parecería menor: se lo pregunta a la persona.
+- **Con retraso quiere decir pasado el día en que debía llegar,** y no un número de días hábiles, que se queda quieto en fin de semana.
 - **Cada aviso dice de dónde sale su divisa,** para que cualquiera pueda volver a mirar el justificante.
 - **La política de seguridad de contenido prohíbe toda conexión.** «Nada sale de la página» lo impone el navegador: no es una promesa.
 - **oxlint en vez de typescript-eslint,** que todavía no acepta TypeScript 7.

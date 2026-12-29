@@ -1,7 +1,7 @@
 import type { Day } from './day.ts';
 import { checkIban, type IbanProblem, looksLikeIban } from './iban.ts';
 import type { Currency, Money } from './money.ts';
-import { type Calendar, isMissing, lastDayToSend, waitFor, workingDaysSince } from './workingDays.ts';
+import { type Calendar, isMissing, lastDayToSend, waitFor } from './workingDays.ts';
 
 /** Who pays the banks on the way: the payer all of them, each side its own, or the payee all of them. */
 export type Charges = 'OUR' | 'SHA' | 'BEN';
@@ -28,8 +28,9 @@ export type Finding =
   | { readonly kind: 'converted'; readonly level: 'watch'; readonly sent: Money; readonly arrives: Money }
   | { readonly kind: 'deducted'; readonly level: 'watch'; readonly sent: Money; readonly arrives: Money }
   | { readonly kind: 'waiting'; readonly level: 'fine'; readonly passed: number; readonly of: number }
-  | { readonly kind: 'due'; readonly level: 'watch'; readonly passed: number; readonly of: number }
-  | { readonly kind: 'overdue'; readonly level: 'stop'; readonly passed: number; readonly of: number }
+  | { readonly kind: 'due'; readonly level: 'watch'; readonly of: number }
+  | { readonly kind: 'overdue'; readonly level: 'stop'; readonly arrival: Day }
+  | { readonly kind: 'sent-after-today'; readonly level: 'stop' }
   | { readonly kind: 'no-tracking'; readonly level: 'watch' }
   | { readonly kind: 'tracking'; readonly level: 'fine'; readonly uetr: string };
 
@@ -107,16 +108,24 @@ function aboutAmounts(sent: Money, arrives: Money): readonly Finding[] {
 }
 
 function aboutDelay({ sentOn, today, workingDays: of, calendars }: Sent): Finding {
-  const passed = workingDaysSince(sentOn, today, calendars);
-  if (isMissing(passed)) return { kind: 'no-calendar', level: 'watch', year: passed.missingYear };
-  if (passed > of) return { kind: 'overdue', level: 'stop', passed, of };
-  return passed === of ? { kind: 'due', level: 'watch', passed, of } : { kind: 'waiting', level: 'fine', passed, of };
+  if (sentOn > today) return { kind: 'sent-after-today', level: 'stop' };
+  const wait = waitFor(sentOn, of, calendars);
+  if (isMissing(wait)) return { kind: 'no-calendar', level: 'watch', year: wait.missingYear };
+  // by the day and not by the count, which stands still on a weekend and has no answer in a year without calendar
+  if (today > wait.arrival) return { kind: 'overdue', level: 'stop', arrival: wait.arrival };
+  if (today === wait.arrival) return { kind: 'due', level: 'watch', of };
+  return { kind: 'waiting', level: 'fine', passed: wait.days.findLast(({ day, count }) => day <= today && count !== null)?.count ?? 0, of };
+}
+
+/** The currency of the account: what the person says, or else what the message says. */
+export function currencyOfAccount(yours: AccountCurrency, stated: string | null): string {
+  return yours === 'unknown' ? (stated ?? yours) : yours;
 }
 
 /** What a payment that has already left says about itself. */
 export function checkSent(payment: Sent): readonly Finding[] {
   const { accountCurrency: yours, statedCurrency: stated, message } = payment;
-  const findings: Finding[] = [aboutCurrency(payment.arrives.currency, yours === 'unknown' ? (stated ?? yours) : yours)];
+  const findings: Finding[] = [aboutCurrency(payment.arrives.currency, currencyOfAccount(yours, stated))];
   if (stated !== null && yours !== 'unknown' && stated !== yours) findings.push({ kind: 'account-currency-disputed', level: 'watch', yours, message: stated });
   findings.push(...aboutAmounts(payment.sent, payment.arrives), aboutDelay(payment));
   if (message) {

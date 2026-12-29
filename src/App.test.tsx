@@ -38,6 +38,7 @@ it('choosing the right currency solves it', async () => {
   await select('Currency that will arrive', 'EUR');
   expect(titles()).toContain('The currency matches: EUR');
   expect(titles().join()).not.toContain('TRY');
+  expect(screen.getByText(/looking at an invented example\./)).toBeTruthy(); // the dates are still the invented ones
 });
 
 it('a blank case supposes nothing: today, and an account whose currency nobody has said', async () => {
@@ -53,6 +54,22 @@ it('a blank case supposes nothing: today, and an account whose currency nobody h
 it('without a day it asks for it and promises nothing', () => {
   render(<App />);
   fireEvent.change(screen.getByLabelText('Day you send it'), { target: { value: '' } });
+  expect(screen.getByText('Choose a day.')).toBeTruthy();
+  expect(screen.queryByRole('region', { name: 'What we see' })).toBeNull();
+});
+
+it.each(['20261-12-22', '0000-00-00'])('the day %s, which does not exist, is asked for again instead of breaking the page', async (day) => {
+  render(<App />);
+  // jsdom, unlike Chrome, does not let a date input hold it
+  const set = (label: string) => {
+    const input = screen.getByLabelText(label);
+    Object.defineProperty(input, 'value', { configurable: true, get: () => day, set: () => {} });
+    fireEvent.input(input);
+  };
+  set('It has to be there by');
+  expect(screen.getByText('Choose a day.')).toBeTruthy();
+  await choose('I have already sent it');
+  set('Day you sent it');
   expect(screen.getByText('Choose a day.')).toBeTruthy();
   expect(screen.queryByRole('region', { name: 'What we see' })).toBeNull();
 });
@@ -83,12 +100,41 @@ it.each([
   await select('Country it goes to', 'GB');
   paste(message);
   expect((screen.getByLabelText('Country it goes to') as HTMLSelectElement).value).toBe('TR');
-  expect((screen.getByLabelText('Day you sent it') as HTMLInputElement).value).toBe('2026-12-22');
+  // the value date can be days after the order: only the person knows when they sent it
+  expect((screen.getByLabelText('Day you sent it') as HTMLInputElement).value).toBe('');
+  fireEvent.change(screen.getByLabelText('Day you sent it'), { target: { value: '2026-12-21' } });
+  paste(`${message}
+`);
+  expect((screen.getByLabelText('Day you sent it') as HTMLInputElement).value).toBe('2026-12-21');
   const summary = region('The payment, in plain words');
   for (const text of [format, '1 EUR = 49 TRY', 'ORNEK HASTANESI', 'Shared (SHA)', UETR]) expect(summary.getByText(text)).toBeTruthy();
   await select(/Currency of the payee/, 'EUR');
   expect(titles()[0]).toBe('TRY will arrive at an account in EUR');
   expect(region('What we see').getByText(format === 'MT103' ? /field 32A/ : /IntrBkSttlmAmt/)).toBeTruthy();
+});
+
+it('a message of their own is not judged with the invented data of the example', async () => {
+  vi.useFakeTimers({ now: new Date(2027, 0, 20, 12), toFake: ['Date'] });
+  render(<App />);
+  await choose('I have already sent it');
+  await choose('The message between banks (pacs.008 or MT103)');
+  paste(MT103.replace('416500,00', '400000,00')); // the example, touched up: still the example
+  expect((screen.getByLabelText('Today') as HTMLInputElement).value).toBe('2026-12-27');
+  paste(MT103.replace(UETR, 'a0b1c2d3-1f7f-49de-aed0-16487c27b42d'));
+  expect((screen.getByLabelText('Today') as HTMLInputElement).value).toBe('2027-01-20');
+  expect((screen.getByLabelText(/Currency of the payee/) as HTMLSelectElement).value).toBe('unknown');
+  expect((screen.getByLabelText('Day you sent it') as HTMLInputElement).value).toBe('');
+});
+
+it('the letters know the currency of the account when only the message says it', async () => {
+  render(<App />);
+  await click('Start with my case');
+  await choose('I have already sent it');
+  await choose('The message between banks (pacs.008 or MT103)');
+  paste(pacs008({ account: '<Ccy>EUR</Ccy>' }));
+  fireEvent.change(screen.getByLabelText('Day you sent it'), { target: { value: '2026-12-22' } });
+  expect(titles()).toContain('TRY will arrive at an account in EUR');
+  expect(region('Messages ready to copy').getByText(/account is in EUR, so the currency does not match/)).toBeTruthy();
 });
 
 it('says why it cannot read a message, in the language of the page', async () => {
@@ -133,6 +179,6 @@ it.each(['The hospital in Istanbul', 'One that goes well', 'Money lost on the wa
   if (name === 'One that goes well') expect(region('What we see').queryByText(/^(Stop|Watch out)$/)).toBeNull();
   if (name === 'Money lost on the way') {
     expect(before).toContain('Less money will arrive');
-    expect(titles()).toEqual(['It is late: 3 working days have gone by, and it takes 2', '37.50 USD less than you sent arrives', 'The currency matches: USD']);
+    expect(titles()).toEqual(['It is late: it should have arrived on Friday 27 November', '37.50 USD less than you sent arrives', 'The currency matches: USD']);
   }
 });

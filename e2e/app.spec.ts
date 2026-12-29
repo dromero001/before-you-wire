@@ -14,6 +14,7 @@ test('a person finds out what is wrong with their payment and nothing leaves the
   await page.getByRole('radio', { name: /^El mensaje entre bancos/ }).check();
   await page.getByLabel('Pega el mensaje entero').fill(pacs008());
   await page.getByLabel('Divisa de la cuenta de quien cobra').selectOption('EUR');
+  await page.getByLabel('Día en que la enviaste').fill('2026-12-22');
   await expect(page.getByRole('heading', { name: 'Van a llegar TRY a una cuenta en EUR' })).toBeVisible();
   await page.getByRole('button', { name: 'Copiar: Para tu banco' }).click();
   await expect(page.getByText('Copiado')).toBeVisible();
@@ -29,6 +30,21 @@ test('the browser refuses to talk to anybody', async ({ page }) => {
   for (const url of ['https://example.com/', '/index.html']) {
     expect(await page.evaluate((to) => fetch(to).then(() => false, () => true), url)).toBe(true);
   }
+});
+
+test('a year with six digits does not break the page', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('radio', { name: 'Ya la he enviado' }).check();
+  const day = page.getByLabel('Día en que la enviaste');
+  await day.focus();
+  await page.keyboard.type('1222');
+  await page.keyboard.type('202611');
+  await day.evaluate((input: HTMLInputElement) => {
+    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')?.set?.call(input, '202611-12-22');
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+  await expect(page.getByText('Elige un día.')).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
 });
 
 test('a real browser refuses a broken XML and one with entities', async ({ page }) => {
