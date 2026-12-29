@@ -88,11 +88,13 @@ const en = {
   copied: 'Copied',
   notCopied: 'It could not be copied. Select the text and copy it by hand.',
   limits: 'Times are a guide: a bank can hold a payment to check it. This is not legal or financial advice.',
-  years: (from: number, to: number) => `Holidays from ${from} to ${to}, from official calendars, except Turkey 2027 (a Turkish bank) and Switzerland 2026 (a calendar that cites the official one). Half days count as closed.`,
+  years: (from: number, to: number, shorter: readonly string[]) =>
+    `Holidays from ${from} to ${to}${shorter.length > 0 ? ` (${shorter.join(', ')})` : ''}, from official calendars; Switzerland 2026, from one that cites the official one. Half days count as closed.`,
+  until: (calendar: string, year: number) => `${calendar}, to ${year}`,
   calendars: { euro: 'Euro system', TR: 'Turkey', GB: 'United Kingdom', CH: 'Switzerland', US: 'United States' } satisfies Record<CalendarId, string>,
   holidays: {
     newYear: 'New Year', berchtold: 'Berchtold’s Day', goodFriday: 'Good Friday', easterMonday: 'Easter Monday', labour: 'Labour Day', ascension: 'Ascension Day',
-    whitMonday: 'Whit Monday', christmas: 'Christmas', earlyMay: 'Early May bank holiday', springBank: 'Spring bank holiday', summerBank: 'Summer bank holiday',
+    whitMonday: 'Whit Monday', christmas: 'Christmas', saintStephen: 'Second day of Christmas', earlyMay: 'Early May bank holiday', springBank: 'Spring bank holiday', summerBank: 'Summer bank holiday',
     boxingDay: 'Boxing Day', martinLutherKing: 'Martin Luther King Day', washington: 'Washington’s Birthday', memorial: 'Memorial Day', juneteenth: 'Juneteenth',
     independence: 'Independence Day', labourUs: 'Labor Day', columbus: 'Columbus Day', veterans: 'Veterans Day', thanksgiving: 'Thanksgiving',
     ramadanEve: 'Eve of the Ramadan feast (half day)', ramadan: 'Ramadan feast', sovereignty: 'National Sovereignty Day', youth: 'Youth and Sports Day',
@@ -173,11 +175,13 @@ const es: Texts = {
   copied: 'Copiado',
   notCopied: 'No se ha podido copiar. Selecciona el texto y cópialo a mano.',
   limits: 'Los plazos son orientativos: un banco puede retener un pago para revisarlo. Esto no es asesoramiento legal ni financiero.',
-  years: (from, to) => `Festivos de ${from} a ${to}, de calendarios oficiales, salvo Turquía 2027 (un banco turco) y Suiza 2026 (un calendario que cita al oficial). Los medios días cuentan como cerrados.`,
+  years: (from, to, shorter) =>
+    `Festivos de ${from} a ${to}${shorter.length > 0 ? ` (${shorter.join(', ')})` : ''}, de calendarios oficiales; Suiza 2026, de uno que cita al oficial. Los medios días cuentan como cerrados.`,
+  until: (calendar, year) => `${calendar}, hasta ${year}`,
   calendars: { euro: 'Sistema del euro', TR: 'Turquía', GB: 'Reino Unido', CH: 'Suiza', US: 'Estados Unidos' },
   holidays: {
     newYear: 'Año Nuevo', berchtold: 'San Bertoldo', goodFriday: 'Viernes Santo', easterMonday: 'Lunes de Pascua', labour: 'Día del Trabajo', ascension: 'Ascensión',
-    whitMonday: 'Lunes de Pentecostés', christmas: 'Navidad', earlyMay: 'Festivo de principios de mayo', springBank: 'Festivo de primavera', summerBank: 'Festivo de verano',
+    whitMonday: 'Lunes de Pentecostés', christmas: 'Navidad', saintStephen: 'Segundo día de Navidad', earlyMay: 'Festivo de principios de mayo', springBank: 'Festivo de primavera', summerBank: 'Festivo de verano',
     boxingDay: 'Boxing Day', martinLutherKing: 'Día de Martin Luther King', washington: 'Día de Washington', memorial: 'Día de los Caídos', juneteenth: 'Juneteenth',
     independence: 'Día de la Independencia', labourUs: 'Labor Day', columbus: 'Día de Colón', veterans: 'Día de los Veteranos', thanksgiving: 'Acción de Gracias',
     ramadanEve: 'Víspera de la fiesta del Ramadán (medio día)', ramadan: 'Fiesta del Ramadán', sovereignty: 'Día de la Soberanía Nacional', youth: 'Día de la Juventud y el Deporte',

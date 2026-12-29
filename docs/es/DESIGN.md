@@ -35,17 +35,18 @@
 - Cierres del sistema del euro: [Banco Central Europeo](https://www.ecb.europa.eu/ecb/contacts/working-hours/html/index.en.html).
 - Reino Unido: [GOV.UK](https://www.gov.uk/bank-holidays), Inglaterra y Gales. Suiza: [SIX](https://www.six-group.com/dam/download/banking-services/interbank-clearing/en/payment_services/sic/banking-holidays.pdf)
   para 2027 y un [calendario que lo cita](https://feiertagskalender.ch/banktage.php) para 2026. Estados Unidos: [Reserva Federal](https://www.federalreserve.gov/aboutthefed/k8.htm).
-- Turquía: [Diyanet](https://vakithesaplama.diyanet.gov.tr/dinigunler.php?yil=2026) para las fiestas religiosas de 2026 y
-  [un banco turco](https://www.isbank.com.tr/blog/yillik-resmi-tatil-gunleri) para 2027, hasta que haya una lista oficial.
+- Turquía: Diyanet, que publica los festivos oficiales de [2026](https://vakithesaplama.diyanet.gov.tr/icerik.php?icerik=158),
+  [2027](https://vakithesaplama.diyanet.gov.tr/icerik.php?icerik=159) y [2028](https://vakithesaplama.diyanet.gov.tr/icerik.php?icerik=193).
+- Las pruebas los comprueban con una segunda fuente: la fecha de la Pascua, la regla de cada enésimo lunes y el calendario islámico del navegador.
 - IBAN de Turquía: [su banco central](https://www.tcmb.gov.tr/wps/wcm/connect/EN/TCMB%20EN/Bottom%20Menu/IBAN/Information%20Booklet).
 - Fin del MT103 entre bancos: [Swift](https://www.swift.com/sites/default/files/files/cbpr-phase-2-roadmap_detailed_v4-2.pdf).
 
 ## Límites
 
 - Pagos desde la zona euro a cuatro países y en cinco divisas. Las demás se rechazan.
-- Los festivos acaban en 2027, y alguien tiene que añadir el año siguiente.
+- Los festivos acaban en 2028, y en 2027 los de Suiza, que no ha publicado la lista siguiente. Alguien tiene que añadir cada año nuevo.
 - Los plazos son orientativos: un banco puede retener un pago para revisarlo, y cada uno tiene su hora de corte.
 - Qué hace un banco con una divisa que no coincide depende de cada uno: convertirla, retenerla o devolverla.
 - Un IBAN bien escrito puede no existir.
 - Los mensajes se han probado con pagos inventados, no con uno de cada banco. Sin PDF ni fotos.
-- Los textos en turco no los ha revisado ningún hablante nativo.
+- Los textos en turco se han contrastado con las palabras que usan los bancos turcos, no con un hablante nativo.

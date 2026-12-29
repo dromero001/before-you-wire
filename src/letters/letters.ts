@@ -113,7 +113,7 @@ export function letterToPayee(facts: LetterFacts, language: LetterLanguage): str
       return letter(
         'Merhaba,',
         '',
-        `${day} tarihinde size ${sent} tutarında bir havale gönderdim.${converted ? ` Bu tutar size ${arrives} olarak ulaşacak.` : ''}`,
+        `${day} tarihinde size ${sent} tutarında uluslararası bir para transferi gönderdim.${converted ? ` Bu tutar size ${arrives} olarak ulaşacak.` : ''}`,
         facts.uetr !== null && `Takip numarası (UETR): ${facts.uetr}`,
         '',
         'Bu bilgilerle bankanızdan ödemeyi aramasını rica edebilir misiniz?',
@@ -134,6 +134,6 @@ export function questionToPayee(country: Destination, arrives: Currency, languag
     case 'en':
       return `Hello, before I send you the transfer I need to confirm one thing. Which currency is the account you gave me in? My bank is going to send ${arrives}. Could you also confirm the ${account ? 'account number, the routing number' : 'IBAN'} and the exact name of the account holder?`;
     case 'tr':
-      return `Merhaba, havaleyi göndermeden önce bir bilgiyi doğrulamam gerekiyor. Bana verdiğiniz hesabın para birimi nedir? Bankam ödemeyi ${arrives} olarak gönderecek. ${account ? 'Hesap numarasını, routing number bilgisini' : 'IBAN numarasını'} ve hesap sahibinin tam adını da teyit edebilir misiniz?`;
+      return `Merhaba, para transferini göndermeden önce bir bilgiyi doğrulamam gerekiyor. Bana verdiğiniz hesabın para birimi nedir? Bankam ödemeyi ${arrives} olarak gönderecek. ${account ? 'Hesap numarasını, routing number bilgisini' : 'IBAN numarasını'} ve hesap sahibinin tam adını da teyit edebilir misiniz?`;
   }
 }

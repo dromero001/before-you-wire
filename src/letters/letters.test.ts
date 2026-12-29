@@ -20,6 +20,13 @@ it('writes the date and the amounts as each language does', () => {
   expect(letterToPayee(FACTS, 'tr')).toContain('22 Aralık 2026 tarihinde size 8.500,00 EUR');
 });
 
+it('does not call it «havale» in Turkish, which people take for a transfer inside one bank', () => {
+  for (const text of [letterToPayee(FACTS, 'tr'), questionToPayee('TR', 'EUR', 'tr')]) {
+    expect(text).toContain('para transferi');
+    expect(text).not.toMatch(/havale/i);
+  }
+});
+
 it('does not speak of a currency problem when there is none, or when nobody knows', () => {
   for (const facts of [RIGHT, { ...FACTS, accountCurrency: 'unknown' as const }]) {
     expect(letterToBank(facts, 'es')).not.toContain('no coincide');

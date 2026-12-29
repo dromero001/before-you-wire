@@ -35,17 +35,18 @@
 - Closing days of the euro system: [European Central Bank](https://www.ecb.europa.eu/ecb/contacts/working-hours/html/index.en.html).
 - United Kingdom: [GOV.UK](https://www.gov.uk/bank-holidays), England and Wales. Switzerland: [SIX](https://www.six-group.com/dam/download/banking-services/interbank-clearing/en/payment_services/sic/banking-holidays.pdf)
   for 2027 and a [calendar that cites it](https://feiertagskalender.ch/banktage.php) for 2026. United States: [Federal Reserve](https://www.federalreserve.gov/aboutthefed/k8.htm).
-- Turkey: [Diyanet](https://vakithesaplama.diyanet.gov.tr/dinigunler.php?yil=2026) for the religious days of 2026 and
-  [a Turkish bank](https://www.isbank.com.tr/blog/yillik-resmi-tatil-gunleri) for 2027, until there is an official list.
+- Turkey: Diyanet, which publishes the official holidays of [2026](https://vakithesaplama.diyanet.gov.tr/icerik.php?icerik=158),
+  [2027](https://vakithesaplama.diyanet.gov.tr/icerik.php?icerik=159) and [2028](https://vakithesaplama.diyanet.gov.tr/icerik.php?icerik=193).
+- The tests check them again with a second source: the date of Easter, the rule of each nth Monday and the Islamic calendar of the browser.
 - IBAN of Turkey: [its central bank](https://www.tcmb.gov.tr/wps/wcm/connect/EN/TCMB%20EN/Bottom%20Menu/IBAN/Information%20Booklet).
 - End of the MT103 between banks: [Swift](https://www.swift.com/sites/default/files/files/cbpr-phase-2-roadmap_detailed_v4-2.pdf).
 
 ## Limits
 
 - Payments from the euro area to four countries and in five currencies. Other currencies are refused.
-- The holidays end in 2027, and somebody has to add the next year.
+- The holidays end in 2028, and in 2027 for Switzerland, which has not published the next list. Somebody has to add each new year.
 - Times are a guide: a bank can hold a payment to check it, and each one has its own cut-off time.
 - What a bank does with a currency that does not match depends on each one: convert it, hold it or send it back.
 - An IBAN that is well written may not exist.
 - The messages have been tried with invented payments, not with one from each bank. No PDFs or photographs.
-- The Turkish texts have not been reviewed by a native speaker.
+- The Turkish texts have been checked against the words that Turkish banks use, not by a native speaker.

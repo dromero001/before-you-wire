@@ -1,12 +1,15 @@
 import { useEffect, useState } from 'react';
 import { After, withMessage } from './After.tsx';
 import { Before } from './Before.tsx';
-import { CALENDARS } from './calendars/holidays.ts';
+import { type CalendarId, CALENDARS } from './calendars/holidays.ts';
 import { blankCase, type Case, EXAMPLES, type ExampleName, localToday } from './examples.ts';
 import { Choice, SelectField } from './fields.tsx';
 import { LanguageContext, useSpeech } from './language.ts';
 import { type Language, TEXTS } from './texts.ts';
 
+const LAST_YEAR = Math.max(...Object.values(CALENDARS).map(({ to }) => to));
+/** The calendars whose official list for the last years has not been published yet. */
+const SHORTER = (Object.keys(CALENDARS) as readonly CalendarId[]).filter((id) => CALENDARS[id].to < LAST_YEAR);
 const NAMES = Object.keys(EXAMPLES) as readonly ExampleName[];
 
 export function App() {
@@ -92,7 +95,7 @@ function Page({ onLanguage }: { readonly onLanguage: (language: Language) => voi
 
       <footer>
         <p>{t.limits}</p>
-        <p>{t.years(CALENDARS.euro.from, CALENDARS.euro.to)}</p>
+        <p>{t.years(CALENDARS.euro.from, LAST_YEAR, SHORTER.map((id) => t.until(t.calendars[id], CALENDARS[id].to)))}</p>
       </footer>
     </>
   );

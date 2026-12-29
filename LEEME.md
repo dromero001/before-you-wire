@@ -28,7 +28,7 @@ Tres cosas se podían saber el primer día, y esta página las dice:
   hábiles han pasado de verdad.
 - **Mensajes listos para copiar** para tu banco y para quien cobra, en español, inglés y turco.
 
-Cubre pagos desde la zona euro a Turquía, Reino Unido, Suiza y Estados Unidos, en 2026 y 2027.
+Cubre pagos desde la zona euro a Turquía, Reino Unido, Suiza y Estados Unidos, de 2026 a 2028 (Suiza, hasta 2027).
 
 ## Nada sale de la página
 

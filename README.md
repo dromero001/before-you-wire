@@ -28,7 +28,7 @@ Three things could have been known on the first day, and this page says them:
   and how many working days have really gone by.
 - **Messages ready to copy** for your bank and for the payee, in Spanish, English and Turkish.
 
-It covers payments from the euro area to Turkey, the United Kingdom, Switzerland and the United States, in 2026 and 2027.
+It covers payments from the euro area to Turkey, the United Kingdom, Switzerland and the United States, from 2026 to 2028 (Switzerland, to 2027).
 
 ## Nothing leaves the page
 
